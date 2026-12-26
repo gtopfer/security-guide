@@ -1,34 +1,22 @@
 # OWASP Top 10: classes de risco para estudar
 
-O Top 10 é um **índice de estudo e de comunicação**. Não é um padrão de teste completo. As versões mudam. As classes continuam úteis. Consulte sempre a lista vigente: <https://owasp.org/www-project-top-ten/>
+O Top 10 é um **índice de estudo e de comunicação**. Não é um padrão de teste completo. Este capítulo acompanha a edição **2025**. Consulte a [lista oficial em português](https://top10.owasp.org/2025/pt-BR/) e a [introdução sobre mudanças de versão](https://top10.owasp.org/2025/pt-BR/0x00_2025-Introduction/).
 
 Abaixo, o que cada classe significa e o que estudar. Sem exemplo de exploit.
 
 ## Broken access control
 
+**A01:2025 — Controle de acesso quebrado.**
+
 O servidor não confirma se este usuário pode este objeto ou esta ação. Inclui IDOR e BOLA, elevação de usuário para administrador, contorno de caminho e CORS permissivo que vaza dado.
 
 **Estude:** autorização no backend, por recurso; teste com duas contas de laboratório; falha fechada (negar quando a regra não decide).
 
-## Cryptographic failures
-
-Dado sensível em trânsito ou em repouso sem proteção adequada, hash de senha fraco e segredo no repositório.
-
-**Estude:** TLS, criptografia em repouso, KMS, Argon2 ou bcrypt como ideia, e o que não deve ir para o log.
-
-## Injection
-
-A aplicação mistura **dado** com **comando** (SQL, LDAP, sistema operacional, template). A defesa conceitual é parametrizar, usar API segura e não concatenar.
-
-**Estude:** a fronteira entre dado e código, e por que "escapar aspas" falha como estratégia única. Pratique somente em aplicativo vulnerável oficial.
-
-## Insecure design
-
-Não é defeito de implementação. O fluxo é perigoso: redefinição de senha previsível, falta de limite de taxa no OTP, inquilino sem isolamento.
-
-**Estude:** modelagem de ameaça, ASVS e caso de abuso.
+O SSRF passou a compor esta categoria; ver [SSRF](#server-side-request-forgery-ssrf).
 
 ## Security misconfiguration
+
+**A02:2025 — Configuração insegura.**
 
 Padrão de fábrica, listagem de diretório, painel na internet, cabeçalho ausente, ACL pública na nuvem e modo de depuração ligado.
 
@@ -36,11 +24,39 @@ Padrão de fábrica, listagem de diretório, painel na internet, cabeçalho ause
 
 ## Vulnerable and outdated components
 
-Biblioteca, plugin, JDK e imagem base de contêiner. Aqui a ofensiva é gestão de SBOM tanto quanto CVE.
+**A03:2025 — Falhas na cadeia de suprimentos de software.**
 
-**Estude:** OSV, NVD e processo de correção. Não acumule exploit.
+Bibliotecas, plugins, imagens e componentes desatualizados são parte do risco; a edição 2025 também abrange dependências, sistemas de build e distribuição.
+
+**Estude:** SBOM, inventário de dependências, proveniência, integridade dos artefatos, OSV, NVD e processo de correção.
+
+## Cryptographic failures
+
+**A04:2025 — Falhas criptográficas.**
+
+Dado sensível em trânsito ou em repouso sem proteção adequada, hash de senha fraco e segredo no repositório.
+
+**Estude:** TLS, criptografia em repouso, KMS, Argon2 ou bcrypt como ideia, e o que não deve ir para o log.
+
+## Injection
+
+**A05:2025 — Injeção.**
+
+A aplicação mistura **dado** com **comando** (SQL, LDAP, sistema operacional, template). A defesa conceitual é parametrizar, usar API segura e não concatenar.
+
+**Estude:** a fronteira entre dado e código, e por que "escapar aspas" falha como estratégia única. Pratique somente em aplicativo vulnerável oficial.
+
+## Insecure design
+
+**A06:2025 — Design inseguro.**
+
+Não é defeito de implementação. O fluxo é perigoso: redefinição de senha previsível, falta de limite de taxa no OTP, inquilino sem isolamento.
+
+**Estude:** modelagem de ameaça, ASVS e caso de abuso.
 
 ## Identification and authentication failures
+
+**A07:2025 — Falhas de autenticação.**
 
 Senha, sessão e contorno de MFA por lógica da aplicação, não por interceptação do SMS da vítima. Credential stuffing é a classe do reuso de senha.
 
@@ -48,17 +64,31 @@ Senha, sessão e contorno de MFA por lógica da aplicação, não por intercepta
 
 ## Software and data integrity failures
 
+**A08:2025 — Falhas de integridade de software ou dados.**
+
 Atualização sem assinatura, CI que publica qualquer tag e desserialização insegura (o objeto vira código).
 
 **Estude:** [supply chain](../nuvem/cicd-e-supply-chain.md) e assinatura de artefato.
 
 ## Security logging and monitoring failures
 
+**A09:2025 — Falhas de registro e alerta de segurança.**
+
 O ataque ocorreu e ninguém viu. Para a ofensiva ética, isso vira recomendação. Para o purple team, vira exercício.
 
 **Estude:** [detecção](../defesa/deteccao-e-logs.md).
 
+## Mishandling of exceptional conditions
+
+**A10:2025 — Tratamento inadequado de condições excepcionais.**
+
+Quando uma falha, entrada inválida ou indisponibilidade inesperada deixa a aplicação em estado inseguro, permite uma decisão incorreta ou expõe informação que deveria ser protegida.
+
+**Estude:** tratamento consistente de erros, limites de recursos, falha segura, rollback de transações e observabilidade sem dados sensíveis. Valide resiliência em ambiente de teste.
+
 ## Server-Side Request Forgery (SSRF)
+
+Em 2025, SSRF deixou de ser categoria independente e passou a integrar A01. O conceito continua relevante.
 
 O servidor busca uma URL que o usuário influencia e alcança a rede interna ou o metadado de nuvem.
 
