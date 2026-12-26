@@ -10,6 +10,7 @@ O **Security Guide** reúne, em português, material de segurança digital. O re
 
 - [Para quem é este guia](#para-quem-é-este-guia)
 - [Roteiro de estudo](#roteiro-de-estudo)
+- [Biblioteca essencial](#biblioteca-essencial)
 - [Conteúdo](#conteúdo)
 - [Estudos ofensivos](./offensive-security/README.md)
 - [Engenharia social (defesa)](./social-engineering/README.md)
@@ -62,6 +63,20 @@ Nível 7 — Segurança ofensiva (opcional; exige autorização por escrito)
 ```
 
 Cada nível depende do nível anterior. Estude a defesa antes do reconhecimento ativo. Essa ordem reduz o risco de uso fora de escopo.
+
+## Biblioteca essencial
+
+Cinco referências que já fazem parte das coleções deste guia. Comece pelo objetivo de estudo, não pela quantidade de ferramentas instaladas.
+
+| Referência | Quando consultar | O que registrar |
+|------------|------------------|-----------------|
+| **OWASP Top 10** | [Classes de risco web e versão vigente](./offensive-security/web/owasp-top-10.md) | Risco, impacto e controles preventivos e detectivos. |
+| **Awesome OSINT** | [Referências de fontes abertas](./osint-tools-collection/README.md#listasreferências-complementares) | Origem, data, confiabilidade e limites de privacidade da informação. |
+| **HackTricks** | [Wikis e referências](./pentest-tools-collection/README.md#wikis-cheatsheets-e-awesome-lists) | Modelo de ameaça e controles de segurança associados ao tema. |
+| **PayloadsAllTheThings** | [Referências de segurança web](./pentest-tools-collection/README.md#wikis-cheatsheets-e-awesome-lists) | Classe da vulnerabilidade e medida de correção; prática apenas em laboratório autorizado. |
+| **SecLists** | [Corpora para validação em laboratório](./pentest-tools-collection/README.md#wordlists-templates-e-corpora) | Origem e finalidade do conjunto de dados, usando somente dados sintéticos e autorizados. |
+
+Para transformar leitura em conhecimento, use o [método de estudo](./offensive-security/pratica/como-estudar.md): entenda o risco, escolha um [laboratório legal](./offensive-security/pratica/labs-legais.md), registre o que aprendeu e descreva como prevenir e detectar a falha. As fontes externas são referências, não permissões de teste.
 
 ## Conteúdo
 
